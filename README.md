@@ -64,3 +64,7 @@ OpenML ids and checks each downloaded file against its SHA-256 hash.
     python scripts/make_figures.py
 
 reads the result files and writes the figures to `figures/`.
+
+## License
+
+MIT. See `LICENSE`.
