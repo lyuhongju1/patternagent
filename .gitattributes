@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.npy binary
+bench/realdata/raw/** -text
