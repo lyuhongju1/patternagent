@@ -1,0 +1,7 @@
+{
+  "title": "patternagent: a data-analysis agent with a held-out check",
+  "description": "Code, benchmarks, preregistered study plans and public tables for the paper \"A data-analysis agent with provable control of false claims\".",
+  "creators": [{"name": "Ryoo, Hong Joo", "affiliation": "Johns Hopkins University"}],
+  "license": "MIT",
+  "upload_type": "software"
+}
