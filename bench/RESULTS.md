@@ -621,3 +621,17 @@ before any result was read; 487 tests stopped early and carry a bound, not a p-v
   (p 0.055), agent_hidden 28/71 (archived 29). No pairwise claim on any control.
 
 The archived results stand as the record; the rerun is reported next to them.
+
+## Partial-null controls (2026-12-17, plan bench/PARTIAL_NULL_PLAN.md)
+
+Each confirmatory table with a seeded half of its columns shuffled independently, the rest
+intact (`bench/run_partial.py`). 110 jobs, 0 errors, $5.85. A claim is false when its null holds
+by construction (shuffled response, only shuffled predictors, or a shuffled permuted set).
+
+- agent with the check: false claims in 0/66 runs (one-sided 95% bound 4.4%), 0/22 tables
+  (bound 12.7%); 2.7 confirmed claims per run, 179 unscored; 12 confirmed joint tests mixed a
+  shuffled predictor with intact ones.
+- agent without the check: 2/22 tables (titanic, a row-order test of a shuffled column;
+  credit, a compression test permuting a shuffled column), 2 false claims, 130 unscored.
+- standard script: 1/22 tables (mushroom, chi-square on sparse categories), 297 unscored.
+- Tables with a false claim, unchecked only 2, checked only 0; one-sided McNemar p 0.25.
