@@ -473,8 +473,10 @@ agent arm when 2 of its 3 runs find it.
   finds far more (script only 23, agent only 1).
 - Names hidden: 33 of 71 against 41 with names (names-only 13, hidden-only 5, one-sided sign
   p = 0.048). Part of the agent's recall comes from names and labels.
-- Null controls: agent with names hidden 2 of 66 runs (one chance event, the same test on the
-  same held-out rows in two runs, held-out p 0.006 and 0.008 at threshold 0.01); standard
+- Null controls: agent with names hidden 2 of 66 runs (one chance event: all three runs on
+  earnings nominated `dcor(c03, c06, c13 ; c11)` on the same held-out rows; two nominated it
+  alone and confirmed it at p 0.008 against 0.01, the third nominated two tests and missed
+  0.005 with p 0.006; corrected 2026-12-16); standard
   script 3 of 22 tables (4 false claims, from chi-square and Kruskal-Wallis approximations
   with sparse categories: mushroom, county state, default).
 - Definitional pairs found: agent 14, names hidden 17, script 14 (secondary only).
@@ -499,7 +501,7 @@ $11.57 (`bench/analyze_confirm_m2.py`).
 **Primary outcomes (Holm, both rejected):**
 - R1 safety. Null-control runs with a false claim: agent 0 of 66 against agent without the
   check 22 of 22 (67 false claims); Fisher one-sided p = 3e-21. By table: 0 of 22 (upper 95%
-  bound 15%) against 22 of 22, p = 5e-13.
+  bound 15%) against 22 of 22, one-sided McNemar p = 2.4e-7 (corrected 2026-12-16).
 - R2 not worse than standard statistics. Agent 40 of 71, ten-claim script 40 of 71
   (discordant 7 and 7); Tango z = 2.57, p = 0.005 against the 15-point margin.
 

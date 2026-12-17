@@ -162,3 +162,9 @@ summary. Nothing else changes; the screens and views already cached (22 tables a
 Cost cap raised from $49 to $52 (2026-12-16): runs averaged about $0.084, so all
 612 cost about $51. The agent stage was stopped after 203 runs and resumed; runs in flight
 at the stop were set aside and rerun.
+
+Held-out fix (2026-12-15, during the run): a held-out pair with too few complete rows for
+the dependence test is recorded as not confirmed (p = 1) instead of stopping the run, and a
+failed run's cost counts toward the cap. Two check-arm runs on `oml_43764` had failed this
+way; they were rerun after the fix. The change can only remove claims, so it is
+conservative for the check arm.
