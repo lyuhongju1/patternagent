@@ -50,7 +50,9 @@ are dated at the end of each plan. `bench/RESULTS.md` records every run and its 
 
 Git tags named in the plans (for example `eval-v1`, `confirm-v1`) refer to the development
 history in which each plan was frozen. Raw result files (agent transcripts, test ledgers,
-per-run results) are deposited separately.
+per-run results) are deposited separately at
+https://doi.org/10.5281/zenodo.25351984 (repository github.com/lyuhongju1/patternagent-results);
+copy its `results/` folder to `bench/results/` to rerun the analyses.
 
 ## Data
 
