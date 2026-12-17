@@ -519,7 +519,9 @@ budget is nearly the same for both models.
 ## Pairwise rescoring of the confirmatory runs (post hoc, `bench/rescore_pairwise.py`)
 
 Added 2026-12-14. The preregistered rule credits a documented pair when
-a confirmed test puts its two columns on opposite sides; 110 of the 133 credits of the
+a confirmed test puts its two columns on opposite sides; 101 of the 124 single-run credits
+(each credit counted once, from the first confirmed test that gives it; corrected 2026-12-17
+from an earlier 110 of 133, which did not match the 124 single-run credits) of the
 `confirm-v1` agent came from tests of one column on two or three others, which show dependence
 on the set, not on each member. Counting only one-on-one tests as they stood gives 9 of 71
 (second model 14). The rescoring retests each predictor of such a test alone on the same run's
@@ -596,3 +598,26 @@ check runs on oml_43764 before a fix for untestable held-out pairs (rerun), 0 re
 Reading: neither preregistered reading fits cleanly. The primary test is not significant at
 34 tables, yet the log-based correction made false claims on 2 tables where the check made
 none, by the mechanism the study was built to probe (an unlogged summary steering the search).
+
+## Fresh-seed rerun of the held-out check (2026-12-17, plan bench/FRESH_SEED_PLAN.md)
+
+The archived held-out shuffles were seeded by hashes of the test and the held-out rows. Every
+nomination of the 396 checked runs (confirm-v1 agent and agent_hidden, confirm-m2 agent, real
+tables and controls) was retested on its own held-out rows at its own threshold with shuffles
+from one master seed drawn from the operating system after the plan and script were frozen
+(`bench/reconfirm_fresh.py`; seed in `bench/results/reconfirm_fresh_seed.json`; output
+`bench/results/reconfirm_fresh.jsonl`). The script first reproduced 8 archived runs (29 tests)
+with the old generator, digit for digit. Amendment 1 switched to the check's own early stopping
+before any result was read; 487 tests stopped early and carry a bound, not a p-value.
+
+- 1,257 decisions, 12 changed: 9 confirmed -> not, 3 not -> confirmed, all on real tables,
+  each p within a factor of three of its threshold.
+- Relationships found (2 of 3 runs): identical sets in every arm. confirm-v1 agent 41/71
+  (Tango p 0.0044 against the ten-claim script), agent_hidden 33/71, confirm-m2 agent 40/71
+  (Tango p 0.0052). Single-run credits of the confirm-v1 agent unchanged (124 of 213).
+- Controls: the same claims as archived. Agent and second model 0/66 runs; agent_hidden 2/66
+  runs, both on the earnings control (1 of 22 tables).
+- Pairwise rescoring with fresh shuffles: agent 37/71 (Tango p 0.044), second model 36/71
+  (p 0.055), agent_hidden 28/71 (archived 29). No pairwise claim on any control.
+
+The archived results stand as the record; the rerun is reported next to them.

@@ -199,7 +199,9 @@ def evaluate_dep_exact(spec: DepSpec, df: pd.DataFrame, *, n: int, threshold: fl
                        seed: int = 0, stage: str = "confirm") -> DepResult:
     """Held-out: Monte Carlo permutation p = (1 + count) / (n + 1), count = shuffles with a
     statistic at least as large as the real one. Valid in finite samples when y's rows are
-    exchangeable given x. Stops once the threshold can no longer be reached."""
+    exchangeable given x. Stops once the threshold can no longer be reached; the decision is
+    then final, but p is only a lower bound (extra["stopped"] is True) and must not be reported
+    as a p-value."""
     dh = data_hash(df)
     pr = _Prepared(spec, df)
     rng = _rng(seed, spec, dh, "exact")
@@ -217,7 +219,7 @@ def evaluate_dep_exact(spec: DepSpec, df: pd.DataFrame, *, n: int, threshold: fl
     return DepResult(spec.to_dict(), spec.label(), dh, real, float(nl.mean()),
                      real - float(nl.mean()), (real - float(nl.mean())) / sd if sd > 0 else 0.0,
                      (1 + count) / (n + 1), len(nl), exact=True, stage=stage,
-                     extra={"n_planned": n, "count": count})
+                     extra={"n_planned": n, "count": count, "stopped": len(nl) < n})
 
 
 def pairs_screen(df: pd.DataFrame, kind: str = "dcor", *, n: int = 64, seed: int = 0,

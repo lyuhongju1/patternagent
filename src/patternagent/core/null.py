@@ -171,7 +171,8 @@ def evaluate_exact(adapter, tspec: TransformSpec, nspec: NullSpec, data, *, code
         pc = (1 + count[c]) / (n + 1)
         per[c] = {"real_bits": real[c], "null_mean": mu, "null_sd": sd, "null_min": float(nl.min()),
                   "bits_saved": mu - real[c], "z": (mu - real[c]) / sd if sd > 0 else 0.0,
-                  "p_emp": pc, "p_gauss": pc, "p": pc, "n_planned": n}
+                  "p_emp": pc, "p_gauss": pc, "p": pc, "n_planned": n,
+                  "stopped": len(nl) < n}
     win = min(coders, key=lambda c: (per[c]["p"], -per[c]["z"]))
     w = per[win]
     p = min(1.0, len(coders) * w["p"])

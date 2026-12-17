@@ -281,17 +281,26 @@ def fig4():
               claims("standard_bonf", 10)),
              ("standard_bonf", "Standard tests, all claims", SCRIPT, "////", claims("standard_bonf"))]
     y = np.arange(len(items))[::-1]
+    n_t = np.array([len(cd.known_pairs(n)) for n in cd.NAMES])
+    boot = np.random.default_rng(0).integers(0, len(n_t), (20000, len(n_t)))
+
+    def table_ci(found):
+        # relationships nest in tables, so the interval resamples whole tables
+        a = np.array([sum(1 for t in found if t[0] == n) for n in cd.NAMES])
+        share = a[boot].sum(1) / n_t[boot].sum(1)
+        return np.percentile(share, 2.5), np.percentile(share, 97.5)
+
     for yi, (arm, lab, col, hatch, nc) in zip(y, items):
         x = len(fs[arm])
         p = x / n_known
-        lo, hi = ci(x, n_known)
+        lo, hi = table_ci(fs[arm])
         ax.barh(yi, 100 * p, 0.6, color=col, hatch=hatch, edgecolor="white", linewidth=0.8, zorder=2)
         ax.errorbar(100 * p, yi, xerr=[[100 * (p - lo)], [100 * (hi - p)]], fmt="none", ecolor=INK,
                     elinewidth=0.6, capsize=1.6, capthick=0.6, zorder=3)
-        ax.text(100 * hi + 2, yi, f"{x}/{n_known}, {nc} claims", va="center", fontsize=6.5)
+        ax.text(100 * hi + 2, yi, f"{x}/{n_known}, {nc} claims per run", va="center", fontsize=6.5)
     ax.set_yticks(y, [it[1] for it in items])
     ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0, 172)
+    ax.set_xlim(0, 192)
     ax.set_xticks([0, 25, 50, 75, 100])
     ax.set_xlabel(f"Known relationships found (%), {len(cd.NAMES)} tables")
     ax.set_axisbelow(True)
@@ -307,16 +316,18 @@ def fig4():
     arms += [("agent_hidden", "Agent,\nnames\nhidden", CHECKED, "////"),
              ("standard_bonf", "Standard\ntests", SCRIPT, None)]
     for i, (arm, lab, col, hatch) in enumerate(arms):
+        # runs on a table share its shuffled copy and split, so the unit is the table
         nl = [r for r in rs if r["variant"] == "null" and r["arm"] == arm]
-        x = sum(1 for r in nl if r["n_confirmed"] > 0)
-        tot = sum(r["n_confirmed"] for r in nl)
-        pct_bar(ax, i, x, len(nl), col, 0.6, hatch=hatch,
-                text=f"{x}/{len(nl)}\n{tot} false")
+        tabs = {r["name"] for r in nl}
+        x = len({r["name"] for r in nl if r["n_confirmed"] > 0})
+        xr = sum(1 for r in nl if r["n_confirmed"] > 0)
+        pct_bar(ax, i, x, len(tabs), col, 0.6, hatch=hatch,
+                text=f"{x}/{len(tabs)}\n({xr}/{len(nl)} runs)")
     ax.set_xticks(range(len(arms)), [a[1] for a in arms], fontsize=7)
     ax.tick_params(axis="x", length=0)
     ax.set_ylim(0, 118)
     ax.set_yticks([0, 20, 40, 60, 80, 100])
-    ax.set_ylabel("Runs with a false claim on\nshuffled null controls (%)")
+    ax.set_ylabel("Shuffled null tables with\na false claim (%)")
     ygrid(ax)
     panel(ax, "b")
     stamp(fig, notes)
